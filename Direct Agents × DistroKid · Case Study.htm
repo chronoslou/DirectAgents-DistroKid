@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<!-- saved from url=(0074)file:///Users/louisfalla/Downloads/direct-agents-distrokid-case-study.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct Agents × DistroKid · Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Direct Agents × DistroKid · Case Study_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --black:#0B0B0B;
+    --black-2:#121316;
+    --navy:#16244C;
+    --blue:#2F7DE1;
+    --blue-deep:#1E5FB8;
+    --lime:#C8F500;
+    --white:#FFFFFF;
+    --ink:#16181D;
+    --muted-light:#5B6170;
+    --muted-dark:#AEB4C0;
+    --paper:#FFFFFF;
+    --paper-2:#F3F4F6;
+    --line-dark:rgba(255,255,255,.28);
+    --line-light:rgba(11,11,11,.16);
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--black);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .display{
+    font-family:"Anton","Arial Narrow",Impact,sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:.005em;
+    line-height:.92;
+  }
+
+  /* ---------- shared frame chrome ---------- */
+  .frame{position:relative;padding:clamp(56px,7vw,104px) clamp(22px,5vw,72px);}
+  .frame__inner{max-width:var(--maxw);margin:0 auto;}
+  .eyebrow{
+    display:flex;align-items:center;gap:18px;
+    font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    margin-bottom:clamp(34px,5vw,60px);
+  }
+  .eyebrow::after{content:"";flex:1;height:1px;}
+  .eyebrow--dark{color:var(--white);}
+  .eyebrow--dark::after{background:var(--line-dark);}
+  .eyebrow--light{color:var(--ink);}
+  .eyebrow--light::after{background:var(--line-light);}
+
+  .mark{flex-shrink:0;}
+  .kicker{
+    font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    display:inline-block;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    color:var(--white);
+    background:
+      radial-gradient(125% 120% at 82% 14%, rgba(0,176,204,.40), transparent 56%),
+      radial-gradient(130% 130% at 12% 92%, rgba(226,28,92,.46), transparent 55%),
+      radial-gradient(80% 80% at 60% 50%, rgba(110,70,230,.18), transparent 70%),
+      linear-gradient(140deg,#0B0B0B 0%,#15101c 55%,#0B0B0B 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode:overlay;
+  }
+  .hero__inner{position:relative;z-index:2;}
+  .hero__lockup{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    margin-bottom:26px;
+  }
+  .hero__brands{
+    font-weight:800;font-size:clamp(.95rem,2vw,1.15rem);letter-spacing:.04em;
+    display:flex;align-items:center;gap:12px;
+  }
+  .hero__brands .x{color:var(--lime);font-weight:700;}
+  .hero__tag{
+    background:var(--lime);color:#0B0B0B;font-weight:800;
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    padding:6px 12px;border-radius:3px;
+  }
+  .hero h1{
+    margin:6px 0 0;
+    font-size:clamp(2.7rem,7.4vw,5.7rem);
+    color:var(--white);
+    max-width:16ch;
+  }
+  .hero__sub{
+    margin:26px 0 0;
+    font-size:clamp(1.05rem,2vw,1.4rem);
+    font-weight:500;line-height:1.45;color:#E6E8EE;
+    max-width:46ch;
+  }
+  .hero__sub .hl{color:var(--lime);font-weight:700;}
+  .hero__intro{
+    margin:30px 0 0;max-width:62ch;
+    font-size:1.02rem;line-height:1.65;color:#C6CAD3;
+  }
+  .hero__q{
+    margin-top:30px;font-weight:600;font-size:1.05rem;color:var(--white);
+    border-left:3px solid var(--lime);padding-left:18px;max-width:52ch;line-height:1.5;
+  }
+
+  /* ---------- STAT BAND ---------- */
+  .stats{background:var(--black);border-top:1px solid rgba(255,255,255,.08);}
+  .stats__grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,44px);
+  }
+  .stat__num{
+    color:var(--lime);
+    font-size:clamp(2.7rem,6.6vw,5rem);
+    line-height:.9;
+  }
+  .stat__label{
+    margin-top:14px;color:var(--muted-dark);
+    font-size:.92rem;font-weight:600;line-height:1.4;letter-spacing:.01em;
+    text-transform:none;
+  }
+  .stat__label b{color:var(--white);font-weight:800;display:block;font-size:1rem;margin-bottom:2px;}
+
+  /* ---------- CHALLENGE (blue block) ---------- */
+  .challenge{background:var(--blue);color:var(--white);}
+  .challenge .kicker{color:#0B0B0B;background:var(--lime);padding:5px 10px;border-radius:3px;}
+  .block-head{
+    margin:22px 0 0;
+    font-size:clamp(2.2rem,6vw,4.4rem);color:var(--white);
+  }
+  .challenge p{
+    margin:26px 0 0;max-width:60ch;
+    font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.6;font-weight:500;color:#EAF1FC;
+  }
+
+  /* ---------- SOLUTION (light) ---------- */
+  .solution{background:var(--paper);}
+  .solution .block-head{color:var(--ink);}
+  .solution__lead{
+    margin:24px 0 8px;max-width:64ch;
+    font-size:1.1rem;line-height:1.65;color:var(--ink);font-weight:500;
+  }
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;
+  }
+  .step{
+    background:var(--paper-2);border-radius:10px;padding:28px 24px;position:relative;
+    border:1px solid var(--line-light);
+  }
+  .step__no{
+    font-family:"Anton",sans-serif;font-size:1.5rem;color:var(--blue);
+    line-height:1;letter-spacing:.02em;
+  }
+  .step h3{
+    margin:12px 0 8px;font-size:1.18rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;
+  }
+  .step p{margin:0;font-size:.98rem;line-height:1.55;color:var(--muted-light);}
+  .solution__note{
+    margin-top:36px;max-width:62ch;font-size:1.02rem;line-height:1.6;color:var(--muted-light);
+  }
+  .solution__note b{color:var(--ink);}
+
+  /* ---------- RESULTS (dark) ---------- */
+  .results{background:var(--black);color:var(--white);}
+  .results .block-head{color:var(--white);}
+  .results__lead{
+    margin:24px 0 0;max-width:62ch;font-size:1.1rem;line-height:1.65;color:#D4D8E0;font-weight:500;
+  }
+  .results__lead b{color:var(--lime);}
+  .results__split{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px;
+  }
+  .funnel{
+    border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:26px 24px;background:var(--black-2);
+  }
+  .funnel .tier{
+    font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);
+  }
+  .funnel h4{margin:10px 0 8px;font-size:1.22rem;font-weight:800;color:var(--white);letter-spacing:-.01em;}
+  .funnel p{margin:0;font-size:.98rem;line-height:1.55;color:var(--muted-dark);}
+  .results__closing{
+    margin-top:40px;font-weight:700;font-size:1.15rem;color:var(--white);
+    border-left:3px solid var(--lime);padding-left:18px;max-width:46ch;line-height:1.45;
+  }
+
+  /* ---------- MARKET ROLES ---------- */
+  .markets{background:var(--paper-2);}
+  .markets .block-head{color:var(--ink);}
+  .markets__lead{margin:22px 0 6px;max-width:60ch;font-size:1.05rem;line-height:1.6;color:var(--muted-light);}
+  .mtable{margin-top:38px;border-top:2px solid var(--ink);}
+  .mrow{
+    display:grid;grid-template-columns:200px 220px 1fr;gap:24px;align-items:start;
+    padding:24px 6px;border-bottom:1px solid var(--line-light);
+  }
+  .mrow__name{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.5rem;color:var(--ink);line-height:1;letter-spacing:.01em;}
+  .pill{
+    display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    padding:7px 12px;border-radius:999px;line-height:1;
+  }
+  .pill--lime{background:var(--lime);color:#0B0B0B;}
+  .pill--blue{background:var(--blue);color:var(--white);}
+  .pill--navy{background:var(--navy);color:var(--white);}
+  .pill--lime-o{background:transparent;color:var(--ink);border:2px solid var(--lime);}
+  .pill--blue-o{background:transparent;color:var(--blue-deep);border:2px solid var(--blue);}
+  .mrow__proof{font-size:.99rem;line-height:1.55;color:var(--ink);}
+  .mrow__proof .figure{color:var(--blue-deep);font-weight:800;}
+
+  /* ---------- CONTINUES (navy) ---------- */
+  .continues{background:var(--navy);color:var(--white);}
+  .continues .kicker{color:#0B0B0B;background:var(--lime);padding:5px 10px;border-radius:3px;}
+  .continues .block-head{color:var(--white);}
+  .continues p{
+    margin:26px 0 0;max-width:62ch;font-size:clamp(1.05rem,1.7vw,1.25rem);
+    line-height:1.6;font-weight:500;color:#DDE3F0;
+  }
+
+  /* ---------- THANK YOU ---------- */
+  .outro{
+    position:relative;overflow:hidden;background:var(--black);color:var(--white);
+    min-height:62vh;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:80px 24px;
+  }
+  .outro__mark{position:absolute;top:50%;transform:translateY(-50%);opacity:.07;}
+  .outro__mark.left{left:-40px;}
+  .outro__mark.right{right:-40px;}
+  .outro__inner{position:relative;z-index:2;}
+  .outro h2{font-size:clamp(2.6rem,9vw,6rem);color:var(--lime);margin:0;}
+  .outro__by{
+    margin-top:22px;font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark);
+  }
+
+  /* ---------- reveal motion ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .stats__grid{grid-template-columns:repeat(2,1fr);gap:34px 26px;}
+    .steps{grid-template-columns:1fr;}
+    .results__split{grid-template-columns:1fr;}
+    .mrow{grid-template-columns:1fr;gap:12px;padding:22px 4px;}
+    .mrow__name{font-size:1.7rem;}
+  }
+  @media (max-width:520px){
+    .stats__grid{grid-template-columns:1fr;gap:32px;}
+    .eyebrow{flex-wrap:wrap;gap:10px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+  a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="frame hero">
+  <div class="frame__inner hero__inner">
+    <div class="eyebrow eyebrow--dark">
+      <svg class="mark" width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="#FFFFFF" stroke-width="2.4"></circle>
+        <path d="M13 27V14h6.2c3.5 0 5.8 2.5 5.8 6.4 0 3.9-2.3 6.6-5.8 6.6H13Z" stroke="#FFFFFF" stroke-width="2.4" fill="none"></path>
+        <path d="M19 20.4h7.5" stroke="#C8F500" stroke-width="2.4"></path>
+      </svg>
+      <span>Powered by Direct Agents Studio</span>
+    </div>
+
+    <div class="hero__lockup">
+      <span class="hero__brands">DIRECT AGENTS <span class="x">×</span> DISTROKID</span>
+      <span class="hero__tag">Paid Growth Case Study</span>
+    </div>
+
+    <h1 class="display">Turning Southeast Asia into DistroKid’s most cost-efficient growth region</h1>
+
+    <p class="hero__sub">DistroKid helps independent artists release their music to the world’s leading streaming platforms through a subscription model. The question for international expansion: <span class="hl">could Southeast Asia convert demand into efficient paid subscriber growth?</span></p>
+
+    <p class="hero__intro">Direct Agents was brought in to answer that question, build the growth model, and scale what worked.</p>
+  </div>
+</header>
+
+<!-- ============ STAT BAND ============ -->
+<section class="frame stats">
+  <div class="frame__inner reveal in">
+    <div class="stats__grid">
+      <div class="stat">
+        <div class="stat__num display"><span class="count" data-to="80" data-prefix="~ +" data-suffix="%">+80%</span></div>
+        <div class="stat__label"><b>Subscriber growth</b>MTA-attributed</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num display"><span class="count" data-to="41" data-prefix="-" data-suffix="%">-41%</span></div>
+        <div class="stat__label"><b>Cost per subscriber</b>Reduction</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num display"><span class="count" data-to="47" data-suffix="%">47%</span></div>
+        <div class="stat__label"><b>CAC reduction</b>Below international benchmark</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num display"><span class="count" data-to="8.23" data-decimals="2" data-suffix="x">8.23x</span></div>
+        <div class="stat__label"><b>LTV:CAC</b>Strong acquisition efficiency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHALLENGE ============ -->
+<section class="frame challenge">
+  <div class="frame__inner reveal in">
+    <span class="kicker">The challenge</span>
+    <h2 class="block-head display">Reach was not enough</h2>
+    <p>DistroKid needed international growth that did more than generate reach. The goal was to identify which Southeast Asian markets could deliver measurable subscriber growth at an efficient cost, while uncovering where future UGC investment had the strongest potential to scale.</p>
+  </div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section class="frame solution">
+  <div class="frame__inner">
+    <div class="eyebrow eyebrow--light reveal in">
+      <span class="kicker">How Direct Agents solved it</span>
+    </div>
+    <h2 class="block-head display reveal in">A full-funnel test, market by market</h2>
+    <p class="solution__lead reveal in">Direct Agents launched a full-funnel test across six priority Southeast Asian markets, using a market-by-market approach to identify where creator-led demand could convert most efficiently.</p>
+
+    <div class="steps">
+      <div class="step reveal in">
+        <div class="step__no display">01</div>
+        <h3>Localized UGC</h3>
+        <p>Creator-led content fueled discovery across Meta and TikTok, building awareness and demand among priority audiences.</p>
+      </div>
+      <div class="step reveal in">
+        <div class="step__no display">02</div>
+        <h3>Always-on search</h3>
+        <p>Search captured high-intent users already moving down the funnel, converting demand into subscriptions.</p>
+      </div>
+      <div class="step reveal in">
+        <div class="step__no display">03</div>
+        <h3>Performance-led budget</h3>
+        <p>Rather than scaling spend evenly, investment followed performance, prioritizing the markets with the strongest CAC, subscriber growth, and LTV:CAC signals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="frame results">
+  <div class="frame__inner">
+    <div class="eyebrow eyebrow--dark reveal in">
+      <span class="kicker">The results</span>
+    </div>
+    <h2 class="block-head display reveal in">Growth with disciplined investment</h2>
+    <p class="results__lead reveal in">With media spend up only <b>5%</b>, multi-touch attributed subscribers grew nearly <b>80%</b>, while cost per subscriber fell <b>41%</b>. CAC came in roughly <b>47% below</b> DistroKid’s broader international benchmark, proving Southeast Asia was not just an awareness opportunity, but an efficient subscriber growth engine. At the same time, MTA LTV increased to <b>8.23x</b>, showing the program acquired higher-value subscribers more efficiently.</p>
+
+    <div class="results__split">
+      <div class="funnel reveal in">
+        <div class="tier">Top of funnel</div>
+        <h4>Creator-led social created demand</h4>
+        <p>Localized UGC generated the majority of impressions across priority SEA markets, building awareness where it mattered most.</p>
+      </div>
+      <div class="funnel reveal in">
+        <div class="tier">Bottom of funnel</div>
+        <h4>Search captured the conversions</h4>
+        <p>Always-on search drove the majority of attributed subscriptions. Direct Agents created demand, then converted it.</p>
+      </div>
+    </div>
+
+    <p class="results__closing reveal in">Not just driving volume, acquiring higher-value subscribers.</p>
+  </div>
+</section>
+
+<!-- ============ MARKET ROLES ============ -->
+<section class="frame markets">
+  <div class="frame__inner">
+    <div class="eyebrow eyebrow--light reveal in">
+      <span class="kicker">Market roles</span>
+    </div>
+    <h2 class="block-head display reveal in">Six markets, one growth portfolio</h2>
+    <p class="markets__lead reveal in">Each market played a distinct role in the regional growth portfolio.</p>
+
+    <div class="mtable">
+      <div class="mrow reveal in">
+        <div class="mrow__name">Thailand</div>
+        <div><span class="pill pill--lime">Scale leader</span></div>
+        <div class="mrow__proof">Delivered the strongest subscriber volume with efficient acquisition costs, making it the clearest market for scalable growth.</div>
+      </div>
+      <div class="mrow reveal in">
+        <div class="mrow__name">Singapore</div>
+        <div><span class="pill pill--blue">Premium efficiency</span></div>
+        <div class="mrow__proof">Achieved the strongest efficiency, with the lowest cost per subscriber and the highest LTV:CAC at <span class="figure">16.61x</span>.</div>
+      </div>
+      <div class="mrow reveal in">
+        <div class="mrow__name">Indonesia</div>
+        <div><span class="pill pill--lime-o">High-potential growth</span></div>
+        <div class="mrow__proof">Generated meaningful MTA-attributed subscriber growth at a strong cost per subscriber, signaling room to scale.</div>
+      </div>
+      <div class="mrow reveal in">
+        <div class="mrow__name">Philippines</div>
+        <div><span class="pill pill--navy">Awareness &amp; volume</span></div>
+        <div class="mrow__proof">Drove the largest share of investment and helped create demand at scale across the region.</div>
+      </div>
+      <div class="mrow reveal in">
+        <div class="mrow__name">Malaysia</div>
+        <div><span class="pill pill--blue-o">Stable value</span></div>
+        <div class="mrow__proof">Delivered steady subscriber growth with a positive <span class="figure">6.56x</span> LTV:CAC, showing reliable conversion potential.</div>
+      </div>
+      <div class="mrow reveal in">
+        <div class="mrow__name">Vietnam</div>
+        <div><span class="pill pill--lime-o">Emerging opportunity</span></div>
+        <div class="mrow__proof">Showed early subscriber traction with minimal spend, making it a candidate for a more structured paid test.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTINUES ============ -->
+<section class="frame continues">
+  <div class="frame__inner reveal in">
+    <span class="kicker">How Direct Agents continues to solve it</span>
+    <h2 class="block-head display">An efficient engine, not an awareness play</h2>
+    <p>Southeast Asia has proven to be an efficient growth engine for DistroKid. Direct Agents is now extending the same model across additional territories, using localized UGC, high-intent search capture, and market-by-market budget optimization to scale international growth more efficiently.</p>
+  </div>
+</section>
+
+<!-- ============ THANK YOU ============ -->
+<footer class="outro">
+  <svg class="outro__mark left" width="300" height="300" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <circle cx="20" cy="20" r="18.5" stroke="#FFFFFF" stroke-width="1.6"></circle>
+    <path d="M13 27V14h6.2c3.5 0 5.8 2.5 5.8 6.4 0 3.9-2.3 6.6-5.8 6.6H13Z" stroke="#FFFFFF" stroke-width="1.6"></path>
+    <path d="M19 20.4h7.5" stroke="#FFFFFF" stroke-width="1.6"></path>
+  </svg>
+  <svg class="outro__mark right" width="300" height="300" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <circle cx="20" cy="20" r="18.5" stroke="#FFFFFF" stroke-width="1.6"></circle>
+    <path d="M13 27V14h6.2c3.5 0 5.8 2.5 5.8 6.4 0 3.9-2.3 6.6-5.8 6.6H13Z" stroke="#FFFFFF" stroke-width="1.6"></path>
+    <path d="M19 20.4h7.5" stroke="#FFFFFF" stroke-width="1.6"></path>
+  </svg>
+  <div class="outro__inner">
+    <h2 class="display">Thank You</h2>
+    <div class="outro__by">Direct Agents × DistroKid</div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // count-up on stats
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el){
+    const to = parseFloat(el.dataset.to);
+    const decimals = parseInt(el.dataset.decimals||'0',10);
+    const prefix = el.dataset.prefix||'';
+    const suffix = el.dataset.suffix||'';
+    if(prefersReduced){ el.textContent = prefix + to.toFixed(decimals) + suffix; return; }
+    const dur = 1100; const start = performance.now();
+    function tick(now){
+      const p = Math.min((now-start)/dur,1);
+      const eased = 1 - Math.pow(1-p,3);
+      el.textContent = prefix + (to*eased).toFixed(decimals) + suffix;
+      if(p<1) requestAnimationFrame(tick);
+      else el.textContent = prefix + to.toFixed(decimals) + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+  const statIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ animateCount(e.target); statIO.unobserve(e.target); }
+    });
+  },{threshold:0.6});
+  document.querySelectorAll('.count').forEach(el=>statIO.observe(el));
+</script>
+
+
+</body></html>
